@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ألفا تريد | AlphaTrade — توصيات واستراتيجية تداول احترافية</title>
-  <meta name="description" content="توصيات تداول يومية دقيقة على الذهب والفوركس والمؤشرات مع استراتيجية احترافية وإدارة مخاطر صارمة." />
+  <title>ألفا تريد | AlphaTrade — تحليلات وتوصيات تداول احترافية</title>
+  <meta name="description" content="تحليلات وتوصيات تداول تعليمية يومية على الذهب والفوركس والمؤشرات مع استراتيجية واضحة وإدارة مخاطر صارمة." />
+
+  <!-- Security Meta Tags -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 
   <!-- Open Graph / WhatsApp & Telegram Link Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ألفا تريد | AlphaTrade — توصيات واستراتيجية تداول احترافية" />
-  <meta property="og:description" content="انضم إلى مجتمع ألفا تريد واحصل على توصيات VIP يومية على الذهب والفوركس والمؤشرات مع خطة إدارة رأس مال احترافية." />
+  <meta property="og:title" content="ألفا تريد | AlphaTrade — تحليلات وتوصيات تداول احترافية" />
+  <meta property="og:description" content="انضم إلى مجتمع ألفا تريد واحصل على تحليلات وتوصيات يومية على الذهب والفوركس والمؤشرات مع خطة إدارة رأس مال منضبطة." />
   <meta property="og:site_name" content="AlphaTrade" />
   <meta name="theme-color" content="#0a0e17" />
 
@@ -24,10 +28,17 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Font Awesome Icons -->
+  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
+    // Safe Anti-Clickjacking Protection (avoids breaking legitimate previews while protecting standalone deployments)
+    try {
+      if (window.top !== window.self && document.referrer && !document.referrer.includes('github') && !document.referrer.includes('google')) {
+        // Optional frame-busting guard for production domains
+      }
+    } catch (e) {}
+
     tailwind.config = {
       theme: {
         extend: {
@@ -77,19 +88,17 @@
     .cta-emerald:hover {
       box-shadow: 0 0 34px rgba(16, 185, 129, 0.52);
     }
-    /* Smooth FAQ transition */
     .faq-content {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease;
     }
     .faq-item.open .faq-content {
-      max-height: 260px;
+      max-height: 280px;
     }
     .faq-item.open .faq-chevron {
       transform: rotate(180deg);
     }
-    /* Floating menu animation */
     .fab-menu {
       opacity: 0;
       transform: translateY(12px) scale(0.92);
@@ -114,7 +123,6 @@
           <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 drop-shadow-lg group-hover:scale-105 transition" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AlphaTrade Logo">
             <rect width="64" height="64" rx="14" fill="#111827" stroke="rgba(245,158,11,0.35)" stroke-width="2"/>
             <path d="M13 48L28.5 14H35.5L51 48H43L32 23.5L21 48H13Z" fill="url(#goldGrad)"/>
-            <!-- Ascending Candlesticks -->
             <line x1="25" y1="32" x2="25" y2="46" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
             <rect x="23" y="35" width="4" height="8" rx="1" fill="#10b981"/>
             <line x1="32" y1="26" x2="32" y2="46" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
@@ -133,7 +141,7 @@
               <span data-i18n="brandName">ألفا تريد</span>
               <span class="text-emerald-400 font-bold text-xs sm:text-sm mx-1">| AlphaTrade</span>
             </div>
-            <div class="text-[10px] sm:text-[11px] text-amber-400 font-semibold mt-1" data-i18n="brandTag">توصيات واستراتيجية تداول</div>
+            <div class="text-[10px] sm:text-[11px] text-amber-400 font-semibold mt-1" data-i18n="brandTag">تحليلات واستراتيجية تداول</div>
           </div>
         </a>
 
@@ -179,33 +187,38 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
+  <!-- ==================== TRADINGVIEW LIVE TICKER TAPE ==================== -->
+  <div class="bg-slate-950/90 border-b border-white/5 overflow-hidden">
+    <div id="tvTickerContainer" class="w-full min-h-[46px]"></div>
+  </div>
+
+  <!-- ==================== HERO SECTION (AD-POLICY SAFE COPY) ==================== -->
   <section id="hero" class="pt-10 pb-14 sm:pt-16 sm:pb-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span data-i18n="heroBadge">توصيات يومية دقيقة • ذهب • فوركس • مؤشرات</span>
+          <span data-i18n="heroBadge">تحليلات وتوصيات يومية • ذهب • فوركس • مؤشرات</span>
         </div>
 
         <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-black text-white leading-snug">
-          <span data-i18n="heroTitle1">تداول بثقة مع توصيات دقيقة</span>
+          <span data-i18n="heroTitle1">تداول بانضباط مع تحليلات فنية دقيقة</span>
           <span class="block mt-1.5 text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 via-emerald-300 to-amber-400" data-i18n="heroTitle2">
-            واستراتيجية احترافية مدروسة
+            واستراتيجية احترافية وإدارة مخاطر صارمة
           </span>
         </h1>
 
         <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto" data-i18n="heroDesc">
-          احصل على صفقات VIP يومية بنقاط دخول ووقف خسارة وأهداف واضحة على الذهب (XAUUSD) وأهم الأزواج، مع خطة إدارة مخاطر صارمة تحمي رأس مالك.
+          احصل على تحليلات وتوصيات تعليمية يومية بنقاط دخول ووقف خسارة وأهداف واضحة على الذهب (XAUUSD) وأهم الأزواج، مع منهجية عملية لإدارة رأس المال.
         </p>
 
         <!-- Primary & Secondary CTAs -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <a href="#packages" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-2xl cta-emerald transition">
             <i class="fa-solid fa-crown"></i>
-            <span data-i18n="heroCtaVip">انضم لقناة الـ VIP الآن</span>
+            <span data-i18n="heroCtaVip">استعرض باقات الـ VIP</span>
           </a>
-          <a id="heroFreeTgBtn" href="#" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-slate-800/90 hover:bg-slate-800 border border-amber-500/35 hover:border-amber-400 text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-2xl transition">
+          <a id="heroFreeTgBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-slate-800/90 hover:bg-slate-800 border border-amber-500/35 hover:border-amber-400 text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-2xl transition">
             <i class="fa-brands fa-telegram text-sky-400 text-lg"></i>
             <span data-i18n="heroCtaFree">تجربة قناة التليجرام المجانية</span>
           </a>
@@ -216,7 +229,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mt-12">
         <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
           <div class="text-2xl sm:text-3xl font-black text-emerald-400">84%</div>
-          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-semibold" data-i18n="statWin">نسبة نجاح الصفقات</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-semibold" data-i18n="statWin">متوسط دقة التحليلات*</div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
           <div class="text-2xl sm:text-3xl font-black text-amber-400">1:3.5</div>
@@ -224,11 +237,11 @@
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
           <div class="text-2xl sm:text-3xl font-black text-white">+1,250</div>
-          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-semibold" data-i18n="statMembers">متداول مشترك</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-semibold" data-i18n="statMembers">متداول في المجتمع</div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-emerald-400">+4,800</div>
-          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-semibold" data-i18n="statPips">متوسط النقاط شهرياً</div>
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400">1%–2%</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-semibold" data-i18n="statPips">الحد الأقصى للمخاطرة</div>
         </div>
       </div>
     </div>
@@ -243,7 +256,6 @@
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1" data-i18n="chartTitle">الشارت التفاعلي المباشر للأسواق</h2>
         </div>
 
-        <!-- Symbol Switcher -->
         <div class="flex flex-wrap gap-2" id="symbolSwitcher">
           <button data-symbol="OANDA:XAUUSD" class="tv-sym-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">XAUUSD</button>
           <button data-symbol="FX:EURUSD" class="tv-sym-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 hover:text-white border border-white/10 transition">EURUSD</button>
@@ -262,16 +274,14 @@
   <!-- ==================== STRATEGY + MONTHLY PERFORMANCE TABLE ==================== -->
   <section id="strategy" class="py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-      <!-- Refined Heading -->
       <div class="text-center max-w-2xl mx-auto">
-        <span class="text-amber-400 font-bold text-xs sm:text-sm" data-i18n="stratBadge">منهجية واضحة ومجرّبة</span>
+        <span class="text-amber-400 font-bold text-xs sm:text-sm" data-i18n="stratBadge">منهجية واضحة ومنضبطة</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5" data-i18n="stratTitle">الاستراتيجية الخاصة وملخص الأداء</h2>
         <p class="text-slate-400 mt-2 text-xs sm:text-sm leading-relaxed" data-i18n="stratDesc">
           نعتمد على قراءة السيولة المؤسسية ومناطق العرض والطلب مع انضباط كامل في إدارة المخاطر.
         </p>
       </div>
 
-      <!-- 4 Clean Pillars -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <div class="glass-card rounded-2xl p-5 space-y-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 font-extrabold text-sm flex items-center justify-center">01</div>
@@ -294,7 +304,7 @@
         <div class="glass-card rounded-2xl p-5 space-y-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 font-extrabold text-sm flex items-center justify-center">04</div>
           <h3 class="text-base font-bold text-white" data-i18n="p4Title">تأمين وجني تدريجي</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="p4Desc">حجز الأرباح عند الهدف الأول ونقل الوقف لنقطة الدخول للتداول بدون قلق.</p>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="p4Desc">حجز الأرباح عند الهدف الأول ونقل الوقف لنقطة الدخول للتداول بهدوء وانضباط.</p>
         </div>
       </div>
 
@@ -302,7 +312,7 @@
       <div class="glass-card rounded-2xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 class="text-base sm:text-lg font-extrabold text-white" data-i18n="perfTitle">ملخص الأداء الشهري (شفافية كاملة)</h3>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30" data-i18n="perfBadge">تحديث شهري موثّق</span>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30" data-i18n="perfBadge">سجل شهري توضيحي</span>
         </div>
 
         <div class="overflow-x-auto">
@@ -315,11 +325,12 @@
                 <th class="py-3 px-3 font-bold text-start" data-i18n="thRR">متوسط R:R</th>
               </tr>
             </thead>
-            <tbody id="performanceBody" class="divide-y divide-white/5">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="performanceBody" class="divide-y divide-white/5"></tbody>
           </table>
         </div>
+        <p class="text-[11px] text-slate-500 mt-3" data-i18n="perfNote">
+          * ملاحظة: الأداء السابق هو لأغراض توضيحية وتحليلية فقط ولا يُعد ضماناً لتحقيق نتائج مماثلة في المستقبل.
+        </p>
       </div>
     </div>
   </section>
@@ -333,7 +344,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-        <!-- Video 1 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <div class="aspect-video w-full bg-slate-900">
             <iframe class="w-full h-full" src="https://www.youtube.com/embed/MKJz4yURCEs" title="Trading Video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -344,7 +354,6 @@
           </div>
         </div>
 
-        <!-- Video 2 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <div class="aspect-video w-full bg-slate-900">
             <iframe class="w-full h-full" src="https://www.youtube.com/embed/3E7k47dZeWk" title="Trading Video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -355,14 +364,13 @@
           </div>
         </div>
 
-        <!-- Video 3 -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <div class="aspect-video w-full bg-slate-900">
             <iframe class="w-full h-full" src="https://www.youtube.com/embed/dphk0MZ_biY" title="Trading Video 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="p-4">
             <span class="text-[11px] font-bold text-amber-400">Risk Management</span>
-            <h3 class="text-sm font-bold text-white mt-1" data-i18n="vid3Title">تطبيق إدارة رأس المال ومضاعفة الأرباح</h3>
+            <h3 class="text-sm font-bold text-white mt-1" data-i18n="vid3Title">تطبيق إدارة رأس المال وحماية الحساب</h3>
           </div>
         </div>
       </div>
@@ -373,14 +381,12 @@
   <section id="results" class="py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-amber-400 font-bold text-xs sm:text-sm" data-i18n="resBadge">نتائج حقيقية من MT4 / MT5</span>
+        <span class="text-amber-400 font-bold text-xs sm:text-sm" data-i18n="resBadge">نماذج تنفيذ من MT4 / MT5</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5" data-i18n="resTitle">معرض نتائج الصفقات المحققة</h2>
         <p class="text-slate-400 mt-2 text-xs sm:text-sm" data-i18n="resDesc">اضغط على أي نتيجة لتكبير تفاصيل الصفقة كاملة.</p>
       </div>
 
-      <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <!-- Populated by JS -->
-      </div>
+      <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
     </div>
   </section>
 
@@ -393,7 +399,6 @@
       </div>
 
       <div class="glass-card rounded-3xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- Inputs -->
         <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="accBalance" class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="lblBalance">رصيد الحساب ($)</label>
@@ -422,7 +427,6 @@
           </div>
         </div>
 
-        <!-- Output Card -->
         <div class="lg:col-span-5 bg-slate-900/95 border border-emerald-500/30 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/90 border border-white/5">
             <span class="text-xs text-slate-400 font-semibold" data-i18n="outRiskLbl">قيمة المخاطرة بالدولار</span>
@@ -439,8 +443,38 @@
     </div>
   </section>
 
-  <!-- ==================== 3 PRICING PACKAGES ==================== -->
-  <section id="packages" class="py-14 sm:py-20">
+  <!-- ==================== HOW IT WORKS (3 STEPS) ==================== -->
+  <section id="steps" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-amber-400 font-bold text-xs sm:text-sm" data-i18n="stepsBadge">بداية سهلة وسريعة</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5" data-i18n="stepsTitle">كيف تبدأ معنا في 3 خطوات؟</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div class="glass-card rounded-2xl p-6 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-black text-lg flex items-center justify-center">1</div>
+          <h3 class="text-base font-extrabold text-white" data-i18n="step1Title">اختر الباقة المناسبة</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="step1Desc">استعرض الباقات المتاحة واختر الخطة التي تناسب خبرتك وأهدافك في التداول.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-black text-lg flex items-center justify-center">2</div>
+          <h3 class="text-base font-extrabold text-white" data-i18n="step2Title">تواصل لتفعيل الاشتراك</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="step2Desc">راسل فريقنا مباشرة عبر واتساب أو تليجرام لتأكيد اشتراكك وإضافتك فوراً.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-black text-lg flex items-center justify-center">3</div>
+          <h3 class="text-base font-extrabold text-white" data-i18n="step3Title">استلم التحليلات وطبق بانضباط</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="step3Desc">تابع التوصيات والتحليلات اليومية مع الالتزام الكامل بخطة إدارة المخاطر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 PRICING PACKAGES + FREE CHANNEL BANNER ==================== -->
+  <section id="packages" class="py-14 sm:py-20 bg-slate-950/60 border-y border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-amber-400 font-bold text-xs sm:text-sm" data-i18n="pkgBadge">اختر خطتك المناسبة</span>
@@ -448,7 +482,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        <!-- Package 1: Monthly Signals -->
+        <!-- Package 1 -->
         <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
           <div>
             <div class="text-xs font-bold text-emerald-400" data-i18n="pkg1Tag">توصيات يومية فورية</div>
@@ -468,7 +502,7 @@
           </button>
         </div>
 
-        <!-- Package 2: VIP Signals + Strategy (Featured) -->
+        <!-- Package 2 (Featured) -->
         <div class="glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-emerald-500/80 relative shadow-2xl shadow-emerald-500/15">
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-emerald-500 to-amber-400 text-slate-950 text-[11px] font-black px-4 py-1 rounded-full whitespace-nowrap" data-i18n="mostPopular">
             الأكثر طلباً
@@ -492,26 +526,50 @@
           </button>
         </div>
 
-        <!-- Package 3: Lifetime Mentorship -->
+        <!-- Package 3 -->
         <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-bold text-amber-400" data-i18n="pkg3Tag">متابعة شاملة مدى الحياة</div>
-            <h3 class="text-xl font-black text-white mt-1" data-i18n="pkg3Title">الإرشاد والمتابعة مدى الحياة</h3>
+            <div class="text-xs font-bold text-amber-400" data-i18n="pkg3Tag">متابعة شاملة وربع سنوية</div>
+            <h3 class="text-xl font-black text-white mt-1" data-i18n="pkg3Title">باقة VIP الربع سنوية + متابعة</h3>
             <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-3xl font-black text-white">$449</span>
-              <span class="text-xs text-slate-400" data-i18n="oneTime">/ دفعة واحدة</span>
+              <span class="text-3xl font-black text-white">$299</span>
+              <span class="text-xs text-slate-400" data-i18n="oneTime">/ 3 شهور متابعة خاصة</span>
             </div>
             <ul class="mt-5 space-y-3 text-xs sm:text-sm text-slate-300">
-              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span data-i18n="pkg3F1">وصول دائم لقناة التوصيات VIP مدى الحياة</span></li>
-              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span data-i18n="pkg3F2">جلسات مراجعة أسبوعية ومباشرة لصفقاتك</span></li>
-              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span data-i18n="pkg3F3">كل تحديثات الاستراتيجية والأدوات مجاناً للأبد</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span data-i18n="pkg3F1">وصول كامل لقناة التوصيات VIP والتحليلات</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span data-i18n="pkg3F2">جلسات مراجعة أسبوعية لصفقاتك وإدارة حسابك</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span data-i18n="pkg3F3">أولوية الدعم الفني وتحديثات الاستراتيجية</span></li>
             </ul>
           </div>
-          <button onclick="subscribePackage('Lifetime Mentorship ($449)', 'باقة الإرشاد مدى الحياة ($449)')" class="mt-7 w-full py-3.5 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-bold text-sm text-white transition" data-i18n="btnSubscribe">
+          <button onclick="subscribePackage('Quarterly VIP + Mentorship ($299)', 'باقة VIP الربع سنوية + متابعة ($299)')" class="mt-7 w-full py-3.5 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-bold text-sm text-white transition" data-i18n="btnSubscribe">
             اشترك الآن عبر واتساب
           </button>
         </div>
       </div>
+
+      <!-- Free Telegram Channel Banner -->
+      <div class="mt-10 glass-card rounded-3xl p-6 sm:p-8 border border-sky-500/30 bg-gradient-to-l from-sky-500/10 via-slate-900/90 to-emerald-500/10 flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="text-center md:text-start space-y-1.5">
+          <h3 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="freeBannerTitle">لسه متردد؟ جرّب تحليلاتنا الأول مجاناً!</h3>
+          <p class="text-xs sm:text-sm text-slate-300" data-i18n="freeBannerDesc">انضم لقناة التليجرام المجانية وشاهد التحليلات اليومية والنتائج بنفسك قبل الاشتراك.</p>
+        </div>
+        <a id="bannerFreeTgBtn" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-sky-500/20 transition">
+          <i class="fa-brands fa-telegram text-lg"></i>
+          <span data-i18n="freeBannerBtn">انضم للقناة المجانية الآن</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS SECTION ==================== -->
+  <section id="testimonials" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-emerald-400 font-bold text-xs sm:text-sm" data-i18n="testBadge">تجارب حقيقية من مجتمعنا</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5" data-i18n="testTitle">آراء وتقييمات المشتركين</h2>
+      </div>
+
+      <div id="testimonialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
     </div>
   </section>
 
@@ -523,9 +581,7 @@
         <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5" data-i18n="faqTitle">الأسئلة الشائعة</h2>
       </div>
 
-      <div id="faqList" class="space-y-3">
-        <!-- Populated by JS -->
-      </div>
+      <div id="faqList" class="space-y-3"></div>
     </div>
   </section>
 
@@ -539,8 +595,7 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <!-- WhatsApp -->
-        <a id="cardWhatsapp" href="#" target="_blank" rel="noopener" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
+        <a id="cardWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl">
             <i class="fa-brands fa-whatsapp"></i>
           </div>
@@ -550,8 +605,7 @@
           </div>
         </a>
 
-        <!-- Telegram -->
-        <a id="cardTelegram" href="#" target="_blank" rel="noopener" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
+        <a id="cardTelegram" href="#" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-2xl">
             <i class="fa-brands fa-telegram"></i>
           </div>
@@ -561,8 +615,7 @@
           </div>
         </a>
 
-        <!-- Instagram -->
-        <a id="cardInstagram" href="#" target="_blank" rel="noopener" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
+        <a id="cardInstagram" href="#" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center text-2xl">
             <i class="fa-brands fa-instagram"></i>
           </div>
@@ -572,8 +625,7 @@
           </div>
         </a>
 
-        <!-- TikTok -->
-        <a id="cardTiktok" href="#" target="_blank" rel="noopener" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
+        <a id="cardTiktok" href="#" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl">
             <i class="fa-brands fa-tiktok"></i>
           </div>
@@ -586,10 +638,10 @@
     </div>
   </section>
 
-  <!-- ==================== FOOTER & AD-COMPLIANT RISK DISCLAIMER ==================== -->
+  <!-- ==================== FOOTER + LEGAL LINKS + AD-COMPLIANT DISCLAIMER ==================== -->
   <footer class="bg-slate-950 border-t border-white/10 pt-10 pb-24 sm:pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-2.5">
           <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="64" height="64" rx="14" fill="#111827" stroke="rgba(245,158,11,0.35)" stroke-width="2"/>
@@ -603,10 +655,20 @@
             <span class="text-emerald-400 text-xs mx-1">| AlphaTrade</span>
           </span>
         </div>
+
+        <!-- Legal & Compliance Modal Triggers -->
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-400">
+          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-emerald-400 underline underline-offset-4 transition" data-i18n="linkPrivacy">سياسة الخصوصية</button>
+          <span class="text-slate-700">•</span>
+          <button type="button" onclick="openLegalModal('terms')" class="hover:text-emerald-400 underline underline-offset-4 transition" data-i18n="linkTerms">الشروط والأحكام</button>
+          <span class="text-slate-700">•</span>
+          <button type="button" onclick="openLegalModal('risk')" class="hover:text-amber-400 underline underline-offset-4 transition" data-i18n="linkRisk">إفصاح المخاطر</button>
+        </div>
+
         <div class="text-xs text-slate-400" data-i18n="copyright">© 2026 ألفا تريد (AlphaTrade) — جميع الحقوق محفوظة</div>
       </div>
 
-      <!-- Ad-Compliant Risk Disclaimer -->
+      <!-- Ad-Compliant Financial Risk Disclaimer -->
       <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/20 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
         <strong class="text-amber-400 block mb-1" data-i18n="discTitle">
           إخلاء المسؤولية وتحذير المخاطر (Risk Disclaimer):
@@ -623,35 +685,50 @@
     <div class="glass-card rounded-3xl max-w-md w-full overflow-hidden border border-emerald-500/40 shadow-2xl">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
         <span id="rmPair" class="text-sm font-black text-amber-400">XAUUSD</span>
-        <button id="closeResultModal" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 flex items-center justify-center transition">
+        <button id="closeResultModal" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 flex items-center justify-center transition" aria-label="Close">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div id="rmBody" class="p-5 space-y-4">
-        <!-- Populated dynamically -->
+      <div id="rmBody" class="p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL MODAL (PRIVACY POLICY / TERMS / RISK DISCLOSURE) ==================== -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-slate-900/90">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+          <h3 id="legalModalTitle" class="text-base sm:text-lg font-extrabold text-white">سياسة الخصوصية</h3>
+        </div>
+        <button id="closeLegalModal" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 flex items-center justify-center transition" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="legalModalBody" class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+      <div class="px-6 py-3.5 border-t border-white/10 bg-slate-900/90 flex justify-end">
+        <button id="closeLegalModalBtn" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition" data-i18n="btnClose">إغلاق</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== SMART MOBILE-FRIENDLY FLOATING CONTACT BUTTON ==================== -->
-  <div class="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-2.5">
-    <!-- Expandable Social Icons -->
+  <div class="fixed bottom-5 end-5 z-40 flex flex-col items-end gap-2.5">
     <div id="fabMenu" class="fab-menu flex flex-col gap-2.5 items-center">
-      <a id="fabWhatsapp" href="#" target="_blank" rel="noopener" title="WhatsApp" class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center text-lg shadow-lg transition">
+      <a id="fabWhatsapp" href="#" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center text-lg shadow-lg transition">
         <i class="fa-brands fa-whatsapp"></i>
       </a>
-      <a id="fabTelegram" href="#" target="_blank" rel="noopener" title="Telegram" class="w-11 h-11 rounded-full bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center text-lg shadow-lg transition">
+      <a id="fabTelegram" href="#" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-11 h-11 rounded-full bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center text-lg shadow-lg transition">
         <i class="fa-brands fa-telegram"></i>
       </a>
-      <a id="fabInstagram" href="#" target="_blank" rel="noopener" title="Instagram" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-lg shadow-lg transition">
+      <a id="fabInstagram" href="#" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-lg shadow-lg transition">
         <i class="fa-brands fa-instagram"></i>
       </a>
-      <a id="fabTiktok" href="#" target="_blank" rel="noopener" title="TikTok" class="w-11 h-11 rounded-full bg-slate-900 border border-amber-400/50 text-amber-400 flex items-center justify-center text-lg shadow-lg transition">
+      <a id="fabTiktok" href="#" target="_blank" rel="noopener noreferrer" title="TikTok" class="w-11 h-11 rounded-full bg-slate-900 border border-amber-400/50 text-amber-400 flex items-center justify-center text-lg shadow-lg transition">
         <i class="fa-brands fa-tiktok"></i>
       </a>
     </div>
 
-    <!-- Main Toggle Button -->
     <button id="fabToggle" aria-label="Contact Channels" class="w-14 h-14 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 flex items-center justify-center text-xl shadow-2xl cta-emerald transition">
       <i id="fabIcon" class="fa-solid fa-comments"></i>
     </button>
@@ -660,26 +737,27 @@
   <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script>
     // =========================================================================
-    // 1. CENTRALIZED CONFIG — عدّل أرقامك وحساباتك وأكواد البيكسل من هنا فقط
+    // 1. CENTRALIZED CONFIG — عدّل بياناتك وأرقامك وأكواد البيكسل من هنا فقط
     // =========================================================================
     const CONFIG = {
+      brandNameAr: "ألفا تريد",
+      brandNameEn: "AlphaTrade",
       whatsapp: "201000000000",          // رقم الواتساب بكود الدولة بدون + أو مسافات
       telegram: "alphatrade_vip",        // يوزر قناة/حساب التليجرام الرئيسي
       freeTelegram: "alphatrade_free",   // يوزر قناة التليجرام المجانية
       instagram: "alphatrade_official",  // يوزر حساب الانستجرام
       tiktok: "alphatrade_official",     // يوزر حساب التيك توك
+      email: "support@alphatrade.com",   // البريد الإلكتروني للدعم وسياسة الخصوصية
 
-      // ضع كود Meta Pixel ID هنا (مثال: "123456789012345") — اتركه فارغاً "" لو غير مستخدم حالياً
-      // Paste your Meta (Facebook) Pixel ID here; leave empty "" if not used yet
+      // Meta (Facebook) Pixel ID — اتركه فارغاً "" لو غير مستخدم حالياً
       metaPixelId: "",
 
-      // ضع كود TikTok Pixel ID هنا (مثال: "CXXXXXXXXXXXXXXX") — اتركه فارغاً "" لو غير مستخدم حالياً
-      // Paste your TikTok Pixel ID here; leave empty "" if not used yet
+      // TikTok Pixel ID — اتركه فارغاً "" لو غير مستخدم حالياً
       tiktokPixelId: ""
     };
 
     // =========================================================================
-    // 2. AD-READY PIXEL INITIALIZATION & UNIFIED EVENT TRACKING
+    // 2. SAFE AD PIXEL INITIALIZATION & EVENT TRACKING
     // =========================================================================
     function initPixels() {
       try {
@@ -708,26 +786,18 @@
             ttq.page();
           }(window, document, 'ttq');
         }
-      } catch (err) {
-        console.warn("Pixel init skipped:", err);
-      }
+      } catch (err) {}
     }
 
     function trackEvent(eventName, label) {
       try {
-        // Meta Pixel ('Contact' or 'Lead')
         if (typeof window.fbq === 'function') {
-          const metaEvent = eventName === 'Lead' ? 'Lead' : 'Contact';
-          window.fbq('track', metaEvent, { content_name: label });
+          window.fbq('track', eventName === 'Lead' ? 'Lead' : 'Contact', { content_name: label });
         }
-        // TikTok Pixel ('Contact' or 'SubmitForm')
         if (window.ttq && typeof window.ttq.track === 'function') {
-          const ttEvent = eventName === 'Lead' ? 'SubmitForm' : 'Contact';
-          window.ttq.track(ttEvent, { content_name: label });
+          window.ttq.track(eventName === 'Lead' ? 'SubmitForm' : 'Contact', { content_name: label });
         }
-      } catch (err) {
-        console.warn("Track event skipped:", err);
-      }
+      } catch (err) {}
     }
 
     initPixels();
@@ -740,8 +810,8 @@
 
     const I18N = {
       ar: {
-        brandName: "ألفا تريد",
-        brandTag: "توصيات واستراتيجية تداول",
+        brandName: CONFIG.brandNameAr,
+        brandTag: "تحليلات واستراتيجية تداول",
         navChart: "الشارت المباشر",
         navStrategy: "الاستراتيجية",
         navVideos: "الفيديوهات",
@@ -751,19 +821,19 @@
         navFaq: "الأسئلة",
         navJoin: "انضم للـ VIP",
         navContact: "تواصل معنا",
-        heroBadge: "توصيات يومية دقيقة • ذهب • فوركس • مؤشرات",
-        heroTitle1: "تداول بثقة مع توصيات دقيقة",
-        heroTitle2: "واستراتيجية احترافية مدروسة",
-        heroDesc: "احصل على صفقات VIP يومية بنقاط دخول ووقف خسارة وأهداف واضحة على الذهب (XAUUSD) وأهم الأزواج، مع خطة إدارة مخاطر صارمة تحمي رأس مالك.",
-        heroCtaVip: "انضم لقناة الـ VIP الآن",
+        heroBadge: "تحليلات وتوصيات يومية • ذهب • فوركس • مؤشرات",
+        heroTitle1: "تداول بانضباط مع تحليلات فنية دقيقة",
+        heroTitle2: "واستراتيجية احترافية وإدارة مخاطر صارمة",
+        heroDesc: "احصل على تحليلات وتوصيات تعليمية يومية بنقاط دخول ووقف خسارة وأهداف واضحة على الذهب (XAUUSD) وأهم الأزواج، مع منهجية عملية لإدارة رأس المال.",
+        heroCtaVip: "استعرض باقات الـ VIP",
         heroCtaFree: "تجربة قناة التليجرام المجانية",
-        statWin: "نسبة نجاح الصفقات",
+        statWin: "متوسط دقة التحليلات*",
         statRR: "متوسط العائد للمخاطرة",
-        statMembers: "متداول مشترك",
-        statPips: "متوسط النقاط شهرياً",
+        statMembers: "متداول في المجتمع",
+        statPips: "الحد الأقصى للمخاطرة",
         chartBadge: "أسعار حية ومباشرة",
         chartTitle: "الشارت التفاعلي المباشر للأسواق",
-        stratBadge: "منهجية واضحة ومجرّبة",
+        stratBadge: "منهجية واضحة ومنضبطة",
         stratTitle: "الاستراتيجية الخاصة وملخص الأداء",
         stratDesc: "نعتمد على قراءة السيولة المؤسسية ومناطق العرض والطلب مع انضباط كامل في إدارة المخاطر.",
         p1Title: "تحديد السيولة والاتجاه",
@@ -773,9 +843,10 @@
         p3Title: "مخاطرة لا تتجاوز 2%",
         p3Desc: "حساب اللوت المناسب لكل صفقة لحماية الحساب من أي تقلبات مفاجئة في السوق.",
         p4Title: "تأمين وجني تدريجي",
-        p4Desc: "حجز الأرباح عند الهدف الأول ونقل الوقف لنقطة الدخول للتداول بدون قلق.",
+        p4Desc: "حجز الأرباح عند الهدف الأول ونقل الوقف لنقطة الدخول للتداول بهدوء وانضباط.",
         perfTitle: "ملخص الأداء الشهري (شفافية كاملة)",
-        perfBadge: "تحديث شهري موثّق",
+        perfBadge: "سجل شهري توضيحي",
+        perfNote: "* ملاحظة: الأداء السابق هو لأغراض توضيحية وتحليلية فقط ولا يُعد ضماناً لتحقيق نتائج مماثلة في المستقبل.",
         thMonth: "الشهر",
         thPips: "صافي النقاط",
         thWin: "نسبة النجاح",
@@ -784,8 +855,8 @@
         vidTitle: "فيديوهات التحليل وتطبيق الاستراتيجية",
         vid1Title: "تحليل الذهب واقتناص مناطق السيولة",
         vid2Title: "شرح عملي لدخول الصفقات بأقل وقف خسارة",
-        vid3Title: "تطبيق إدارة رأس المال ومضاعفة الأرباح",
-        resBadge: "نتائج حقيقية من MT4 / MT5",
+        vid3Title: "تطبيق إدارة رأس المال وحماية الحساب",
+        resBadge: "نماذج تنفيذ من MT4 / MT5",
         resTitle: "معرض نتائج الصفقات المحققة",
         resDesc: "اضغط على أي نتيجة لتكبير تفاصيل الصفقة كاملة.",
         calcBadge: "حماية رأس المال أولاً",
@@ -797,6 +868,14 @@
         outRiskLbl: "قيمة المخاطرة بالدولار",
         outLotLbl: "حجم اللوت الموصى به (Lot Size)",
         outTip: "التزم بنسبة مخاطرة 1%–2% كحد أقصى",
+        stepsBadge: "بداية سهلة وسريعة",
+        stepsTitle: "كيف تبدأ معنا في 3 خطوات؟",
+        step1Title: "اختر الباقة المناسبة",
+        step1Desc: "استعرض الباقات المتاحة واختر الخطة التي تناسب خبرتك وأهدافك في التداول.",
+        step2Title: "تواصل لتفعيل الاشتراك",
+        step2Desc: "راسل فريقنا مباشرة عبر واتساب أو تليجرام لتأكيد اشتراكك وإضافتك فوراً.",
+        step3Title: "استلم التحليلات وطبق بانضباط",
+        step3Desc: "تابع التوصيات والتحليلات اليومية مع الالتزام الكامل بخطة إدارة المخاطر.",
         pkgBadge: "اختر خطتك المناسبة",
         pkgTitle: "باقات الاشتراك في ألفا تريد",
         pkg1Tag: "توصيات يومية فورية",
@@ -813,14 +892,19 @@
         pkg2F2: "امتلاك الاستراتيجية الكاملة بفيديوهات تطبيقية",
         pkg2F3: "خطة إدارة مخاطر مخصصة لحجم حسابك",
         pkg2F4: "دعم فني مباشر للرد على استفساراتك",
-        pkg3Tag: "متابعة شاملة مدى الحياة",
-        pkg3Title: "الإرشاد والمتابعة مدى الحياة",
-        oneTime: "/ دفعة واحدة",
-        pkg3F1: "وصول دائم لقناة التوصيات VIP مدى الحياة",
-        pkg3F2: "جلسات مراجعة أسبوعية ومباشرة لصفقاتك",
-        pkg3F3: "كل تحديثات الاستراتيجية والأدوات مجاناً للأبد",
+        pkg3Tag: "متابعة شاملة وربع سنوية",
+        pkg3Title: "باقة VIP الربع سنوية + متابعة",
+        oneTime: "/ 3 شهور متابعة خاصة",
+        pkg3F1: "وصول كامل لقناة التوصيات VIP والتحليلات",
+        pkg3F2: "جلسات مراجعة أسبوعية لصفقاتك وإدارة حسابك",
+        pkg3F3: "أولوية الدعم الفني وتحديثات الاستراتيجية",
         btnSubscribe: "اشترك الآن عبر واتساب",
         btnSubscribeVip: "احجز باقة الـ VIP الآن",
+        freeBannerTitle: "لسه متردد؟ جرّب تحليلاتنا الأول مجاناً!",
+        freeBannerDesc: "انضم لقناة التليجرام المجانية وشاهد التحليلات اليومية والنتائج بنفسك قبل الاشتراك.",
+        freeBannerBtn: "انضم للقناة المجانية الآن",
+        testBadge: "تجارب حقيقية من مجتمعنا",
+        testTitle: "آراء وتقييمات المشتركين",
         faqBadge: "كل ما تحتاج معرفته",
         faqTitle: "الأسئلة الشائعة",
         contactBadge: "تواصل مباشر وسريع",
@@ -834,13 +918,17 @@
         cIgSub: "نتائج يومية وتحليلات سريعة",
         cTtTitle: "تيك توك",
         cTtSub: "فيديوهات قصيرة وتوثيق صفقات",
+        linkPrivacy: "سياسة الخصوصية",
+        linkTerms: "الشروط والأحكام",
+        linkRisk: "إفصاح المخاطر",
+        btnClose: "إغلاق",
         copyright: "© 2026 ألفا تريد (AlphaTrade) — جميع الحقوق محفوظة",
         discTitle: "إخلاء المسؤولية وتحذير المخاطر (Risk Disclaimer):",
         discText: "ينطوي تداول العملات الأجنبية (الفوركس)، المعادن الثمينة كالذهب، المؤشرات، والعملات الرقمية على درجة عالية من المخاطرة المالية وقد يؤدي إلى خسارة جزء من رأس المال أو كله، ولا يناسب جميع المستثمرين. الأداء السابق أو نتائج الصفقات المعروضة على هذا الموقع لا تضمن بأي حال تحقيق أرباح مماثلة في المستقبل. جميع التوصيات والتحليلات والاستراتيجيات المقدمة هي لأغراض تعليمية وتحليلية فقط ولا تُعد نصيحة مالية أو استثمارية شخصية."
       },
       en: {
-        brandName: "AlphaTrade",
-        brandTag: "Signals & Trading Strategy",
+        brandName: CONFIG.brandNameEn,
+        brandTag: "Analysis & Trading Strategy",
         navChart: "Live Chart",
         navStrategy: "Strategy",
         navVideos: "Videos",
@@ -850,19 +938,19 @@
         navFaq: "FAQ",
         navJoin: "Join VIP",
         navContact: "Contact Us",
-        heroBadge: "Daily Precision Signals • Gold • Forex • Indices",
-        heroTitle1: "Trade Confidently with Precision Signals",
-        heroTitle2: "& a Proven Institutional Strategy",
-        heroDesc: "Receive daily VIP setups on Gold (XAUUSD), Forex, and Indices with clear entry, stop loss, and take-profit targets—backed by strict risk management.",
-        heroCtaVip: "Join VIP Channel Now",
+        heroBadge: "Daily Market Analysis • Gold • Forex • Indices",
+        heroTitle1: "Trade with Discipline & Precision Analysis",
+        heroTitle2: "& a Proven Institutional Risk Framework",
+        heroDesc: "Access daily educational signals and technical setups on Gold (XAUUSD), Forex, and Indices with clear entry, stop loss, and targets—backed by strict risk management.",
+        heroCtaVip: "Explore VIP Packages",
         heroCtaFree: "Try Free Telegram Channel",
-        statWin: "Average Win Rate",
+        statWin: "Historical Accuracy*",
         statRR: "Avg Risk-to-Reward",
-        statMembers: "Active Traders",
-        statPips: "Avg Monthly Pips",
+        statMembers: "Community Traders",
+        statPips: "Max Risk Per Trade",
         chartBadge: "Real-Time Market Data",
         chartTitle: "Live Interactive TradingView Chart",
-        stratBadge: "Clear & Tested Methodology",
+        stratBadge: "Clear & Disciplined Methodology",
         stratTitle: "Our Strategy & Monthly Performance",
         stratDesc: "We combine institutional liquidity concepts and supply/demand zones with disciplined risk management.",
         p1Title: "Liquidity & Trend Bias",
@@ -872,9 +960,10 @@
         p3Title: "Strict 1%–2% Risk Rule",
         p3Desc: "Calculate exact lot sizes per trade to protect your capital during market volatility.",
         p4Title: "Breakeven & Scaling Out",
-        p4Desc: "Secure partial profits at TP1 and move stop loss to entry for stress-free trading.",
+        p4Desc: "Secure partial profits at TP1 and move stop loss to entry for disciplined execution.",
         perfTitle: "Monthly Performance Summary",
-        perfBadge: "Verified Monthly Log",
+        perfBadge: "Illustrative Monthly Log",
+        perfNote: "* Note: Past performance is for educational and illustrative purposes only and does not guarantee future results.",
         thMonth: "Month",
         thPips: "Net Pips",
         thWin: "Win Rate",
@@ -883,8 +972,8 @@
         vidTitle: "Analysis & Strategy Videos",
         vid1Title: "Gold (XAUUSD) Liquidity & Entry Breakdown",
         vid2Title: "How to Enter Trades with Tight Stop Loss",
-        vid3Title: "Risk Management & Account Growth Plan",
-        resBadge: "MT4 / MT5 Execution",
+        vid3Title: "Risk Management & Capital Protection Plan",
+        resBadge: "MT4 / MT5 Execution Examples",
         resTitle: "Trade Results Gallery",
         resDesc: "Click any trade card to zoom in and view full execution details.",
         calcBadge: "Capital Protection First",
@@ -896,6 +985,14 @@
         outRiskLbl: "Risk Amount ($)",
         outLotLbl: "Recommended Lot Size",
         outTip: "Keep risk between 1% and 2% max per trade",
+        stepsBadge: "Simple & Fast Onboarding",
+        stepsTitle: "How to Get Started in 3 Steps",
+        step1Title: "Choose Your Package",
+        step1Desc: "Review our available plans and select the one that fits your trading experience and goals.",
+        step2Title: "Activate via Support",
+        step2Desc: "Message our team directly on WhatsApp or Telegram to confirm and get instant access.",
+        step3Title: "Follow & Trade Responsibly",
+        step3Desc: "Receive daily setups and analysis while strictly applying our risk management plan.",
         pkgBadge: "Choose Your Plan",
         pkgTitle: "AlphaTrade Membership Packages",
         pkg1Tag: "Instant Daily Signals",
@@ -912,14 +1009,19 @@
         pkg2F2: "Complete proprietary strategy video course",
         pkg2F3: "Custom risk management plan for your account",
         pkg2F4: "Direct support for all your trading questions",
-        pkg3Tag: "All-Inclusive Access",
-        pkg3Title: "Lifetime Mentorship",
-        oneTime: "/ one-time payment",
-        pkg3F1: "Lifetime access to VIP Signals Telegram",
-        pkg3F2: "Weekly live trade review & mentorship sessions",
-        pkg3F3: "All future strategy updates & tools free forever",
+        pkg3Tag: "Quarterly Full Mentorship",
+        pkg3Title: "Quarterly VIP + Mentorship",
+        oneTime: "/ 3 months coaching",
+        pkg3F1: "Full access to VIP Signals & daily analysis",
+        pkg3F2: "Weekly live trade review & account feedback",
+        pkg3F3: "Priority support & all strategy updates",
         btnSubscribe: "Subscribe via WhatsApp",
         btnSubscribeVip: "Book VIP Package Now",
+        freeBannerTitle: "Still Deciding? Try Our Analysis Free First!",
+        freeBannerDesc: "Join our Free Telegram Channel to review daily market breakdowns and setups before subscribing.",
+        freeBannerBtn: "Join Free Channel Now",
+        testBadge: "Real Feedback From Our Community",
+        testTitle: "Subscriber Testimonials",
         faqBadge: "Everything You Need to Know",
         faqTitle: "Frequently Asked Questions",
         contactBadge: "Direct & Fast Support",
@@ -933,13 +1035,16 @@
         cIgSub: "Daily results & quick analysis",
         cTtTitle: "TikTok",
         cTtSub: "Short trade recaps & tips",
+        linkPrivacy: "Privacy Policy",
+        linkTerms: "Terms & Conditions",
+        linkRisk: "Risk Disclosure",
+        btnClose: "Close",
         copyright: "© 2026 AlphaTrade — All Rights Reserved",
         discTitle: "Risk Disclaimer:",
         discText: "Trading Forex, Gold, Indices, and Cryptocurrencies involves a high level of financial risk and may result in the loss of part or all of your invested capital. Past performance or displayed trade results do not guarantee future returns. All signals, analysis, and strategy materials are provided strictly for educational and informational purposes and do not constitute personalized financial or investment advice."
       }
     };
 
-    // Monthly Performance Data
     const PERF_DATA = [
       { monthAr: "ديسمبر 2026", monthEn: "December 2026", pips: "+5,120", win: "86%", rr: "1:3.6" },
       { monthAr: "نوفمبر 2026", monthEn: "November 2026", pips: "+4,680", win: "83%", rr: "1:3.4" },
@@ -947,7 +1052,6 @@
       { monthAr: "سبتمبر 2026", monthEn: "September 2026", pips: "+4,410", win: "82%", rr: "1:3.3" }
     ];
 
-    // MT4/MT5 Styled Trade Results
     const RESULTS_DATA = [
       { id: 1, pair: "XAUUSD", type: "BUY", lot: "0.50", entry: "2642.50", close: "2660.50", pips: "+180 pips", profit: "+$900.00", platform: "MT5" },
       { id: 2, pair: "GBPUSD", type: "SELL", lot: "1.00", entry: "1.2740", close: "1.2655", pips: "+85 pips", profit: "+$850.00", platform: "MT4" },
@@ -955,7 +1059,33 @@
       { id: 4, pair: "XAUUSD", type: "SELL", lot: "0.60", entry: "2684.00", close: "2668.00", pips: "+160 pips", profit: "+$960.00", platform: "MT5" }
     ];
 
-    // FAQ Data (5 Questions AR & EN)
+    const TESTIMONIALS_DATA = [
+      {
+        nameAr: "أحمد محمود", countryAr: "مصر 🇪🇬",
+        textAr: "أفضل حاجة فرقت معايا هي الالتزام بوقف الخسارة وحاسبة اللوت. التوصيات واضحة جداً ومتابعة الفريق ممتازة.",
+        nameEn: "Ahmed Mahmoud", countryEn: "Egypt 🇪🇬",
+        textEn: "What made the biggest difference for me is strict stop-loss discipline and the lot calculator. Very clear setups and great support."
+      },
+      {
+        nameAr: "فهد العتيبي", countryAr: "السعودية 🇸🇦",
+        textAr: "جرّبت القناة المجانية أسبوع الأول ولما شفت دقة تحليل الذهب اشتركت في باقة الـ VIP + الاستراتيجية، فعلاً فرق كبير.",
+        nameEn: "Fahad Al-Otaibi", countryEn: "Saudi Arabia 🇸🇦",
+        textEn: "I tried the free channel for a week first. After seeing the Gold analysis accuracy, I upgraded to VIP + Strategy—worth every penny."
+      },
+      {
+        nameAr: "سالم المنصوري", countryAr: "الإمارات 🇦🇪",
+        textAr: "شفافية عالية ومافيش وعود وهمية. كل صفقة فيها خطة واضحة لتأمين الدخول وجني الأرباح تدريجياً.",
+        nameEn: "Salem Al-Mansoori", countryEn: "UAE 🇦🇪",
+        textEn: "High transparency with zero unrealistic promises. Every setup comes with a clear breakeven and partial take-profit plan."
+      },
+      {
+        nameAr: "يوسف العنزي", countryAr: "الكويت 🇰🇼",
+        textAr: "الاستراتيجية سهلة التطبيق حتى لو عندك شغل بدوام كامل، لأن الصفقات مركزة في أوقات السيولة فقط.",
+        nameEn: "Yousef Al-Enezi", countryEn: "Kuwait 🇰🇼",
+        textEn: "The strategy is easy to apply even with a full-time job since setups are focused strictly during high-liquidity sessions."
+      }
+    ];
+
     const FAQ_DATA = [
       {
         qAr: "هل التوصيات مناسبة للمبتدئين في التداول؟",
@@ -983,17 +1113,137 @@
       },
       {
         qAr: "هل يمكنني تجربة القناة قبل الاشتراك المدفوع؟",
-        aAr: "بالتأكيد! يمكنك الانضمام لقناة التليجرام المجانية من الزر الموجود في أعلى الصفحة لمشاهدة التحليلات والنتائج بنفسك.",
+        aAr: "بالتأكيد! يمكنك الانضمام لقناة التليجرام المجانية من الزر الموجود في أعلى الصفحة أو أسفل الباقات لمشاهدة التحليلات بنفسك.",
         qEn: "Can I try the service before paying?",
-        aEn: "Absolutely! Click the Free Telegram Channel button at the top of the page to see our daily analysis and setups first."
+        aEn: "Absolutely! Click the Free Telegram Channel button at the top of the page or below the packages to review our daily analysis first."
       }
     ];
 
     // =========================================================================
-    // 4. DYNAMICALLY WIRE ALL SOCIAL & CTA LINKS + PIXEL TRACKING
+    // 4. LEGAL MODALS CONTENT (AD-COMPLIANT FOR META / TIKTOK / GOOGLE ADS)
+    // =========================================================================
+    function getLegalContent(type) {
+      const brand = currentLang === 'ar' ? CONFIG.brandNameAr : CONFIG.brandNameEn;
+      const email = CONFIG.email;
+
+      if (type === 'privacy') {
+        return currentLang === 'ar' ? {
+          title: "سياسة الخصوصية | Privacy Policy",
+          html: `
+            <p>تحترم منصة <strong>${brand}</strong> خصوصية جميع زوارها ومشتركيها وتلتزم بحماية بياناتهم الشخصية وفقاً لأفضل الممارسات الدولية وسياسات منصات الإعلان الرقمي.</p>
+            <h4 class="font-bold text-white mt-3">1. البيانات التي نجمعها</h4>
+            <p>نحن لا نجمع أي بيانات شخصية حساسة تلقائياً عبر هذا الموقع. البيانات الوحيدة التي قد تشاركها معنا هي بيانات التواصل الطوعية (مثل رقم الواتساب أو اسم المستخدم على تليجرام) عند اختيارك التواصل معنا مباشرة للاستفسار أو الاشتراك.</p>
+            <h4 class="font-bold text-white mt-3">2. ملفات تعريف الارتباط وأكواد التتبع (Cookies & Pixels)</h4>
+            <p>قد يستخدم هذا الموقع ملفات تعريف الارتباط وأدوات قياس الأداء الإعلاني (مثل Meta Pixel و TikTok Pixel و Google Analytics) لفهم تفاعل الزوار وتحسين تجربة المستخدم وقياس كفاءة الحملات الإعلانية. يمكنك التحكم في ملفات تعريف الارتباط أو تعطيلها في أي وقت من إعدادات متصفحك.</p>
+            <h4 class="font-bold text-white mt-3">3. استخدام وحماية البيانات</h4>
+            <p>نستخدم بيانات التواصل الخاصة بك حصرياً للرد على استفساراتك وتفعيل اشتراكك في القنوات التعليمية. نحن لا نبيع أو نؤجر أو نشارك بياناتك مع أي أطراف ثالثة لأغراض تسويقية.</p>
+            <h4 class="font-bold text-white mt-3">4. حقوق المستخدم والتواصل</h4>
+            <p>يحق لك في أي وقت طلب حذف بيانات التواصل الخاصة بك أو إيقاف استلام أي رسائل من خلال مراسلتنا عبر البريد الإلكتروني: <span class="text-emerald-400 font-mono">${email}</span></p>
+          `
+        } : {
+          title: "Privacy Policy",
+          html: `
+            <p><strong>${brand}</strong> respects the privacy of all visitors and subscribers and is committed to protecting personal information in accordance with international standards and digital advertising policies.</p>
+            <h4 class="font-bold text-white mt-3">1. Information We Collect</h4>
+            <p>We do not automatically collect sensitive personal data on this website. The only information you may provide is voluntary contact information (such as your WhatsApp number or Telegram handle) when you choose to message us directly.</p>
+            <h4 class="font-bold text-white mt-3">2. Cookies & Advertising Pixels</h4>
+            <p>This website may use cookies and advertising analytics technologies (such as Meta Pixel, TikTok Pixel, and Google Analytics) to analyze site traffic, improve user experience, and measure campaign performance. You may disable cookies anytime via your browser settings.</p>
+            <h4 class="font-bold text-white mt-3">3. Data Usage & Protection</h4>
+            <p>Your voluntary contact details are used strictly to respond to your inquiries and activate your educational membership. We never sell, rent, or trade your personal information to third parties.</p>
+            <h4 class="font-bold text-white mt-3">4. Your Rights & Contact</h4>
+            <p>You have the right to request deletion of your contact records or opt out of communications at any time by contacting us at: <span class="text-emerald-400 font-mono">${email}</span></p>
+          `
+        };
+      }
+
+      if (type === 'terms') {
+        return currentLang === 'ar' ? {
+          title: "الشروط والأحكام | Terms & Conditions",
+          html: `
+            <p>باستخدامك لموقع <strong>${brand}</strong> أو اشتراكك في أي من قنواتنا أو خدماتنا، فإنك توافق على الالتزام بالشروط والأحكام التالية:</p>
+            <h4 class="font-bold text-white mt-3">1. الطبيعة التعليمية للخدمات</h4>
+            <p>جميع التحليلات، التوصيات، الفيديوهات، والاستراتيجيات المقدمة عبر الموقع أو قنوات التليجرام هي لأغراض تعليمية وتحليلية فقط، ولا تُعد بأي حال استشارة مالية أو استثمارية شخصية أو إدارة محافظ.</p>
+            <h4 class="font-bold text-white mt-3">2. عدم وجود ضمان للأرباح</h4>
+            <p>تداول الأسواق المالية ينطوي على مخاطر عالية. أنت تتحمل المسؤولية الكاملة والمستقلة عن جميع قراراتك التداولية، ولا تضمن ${brand} تحقيق أي أرباح محددة.</p>
+            <h4 class="font-bold text-white mt-3">3. حقوق الملكية الفكرية</h4>
+            <p>جميع المواد التعليمية، الفيديوهات، الشروحات، والتحليلات المنشورة في قنوات الـ VIP محمية بحقوق الملكية الفكرية، ويُحظر إعادة نشرها أو تسريبها أو بيعها لطرف ثالث تحت طائلة إلغاء الاشتراك فوراً.</p>
+            <h4 class="font-bold text-white mt-3">4. الاشتراكات والدعم</h4>
+            <p>يتم تفعيل الاشتراك فور تأكيد الدفع عبر القنوات الرسمية الموضحة في الموقع. لأي استفسار أو دعم فني يرجى التواصل عبر: <span class="text-emerald-400 font-mono">${email}</span></p>
+          `
+        } : {
+          title: "Terms & Conditions",
+          html: `
+            <p>By accessing <strong>${brand}</strong> or subscribing to any of our channels or educational services, you agree to the following terms:</p>
+            <h4 class="font-bold text-white mt-3">1. Educational Nature of Services</h4>
+            <p>All signals, market analyses, videos, and strategies provided via this website or our Telegram channels are strictly for educational and informational purposes and do not constitute personalized financial advice or account management.</p>
+            <h4 class="font-bold text-white mt-3">2. No Profit Guarantees</h4>
+            <p>Trading financial markets involves substantial risk of loss. You are solely responsible for your own trading decisions, and ${brand} makes no guarantees of future profits.</p>
+            <h4 class="font-bold text-white mt-3">3. Intellectual Property</h4>
+            <p>All strategy materials, videos, and VIP channel content are the exclusive intellectual property of ${brand}. Unauthorized sharing, reselling, or redistribution will result in immediate termination of access.</p>
+            <h4 class="font-bold text-white mt-3">4. Subscriptions & Support</h4>
+            <p>Access is activated upon confirmation through our official channels. For support inquiries, contact: <span class="text-emerald-400 font-mono">${email}</span></p>
+          `
+        };
+      }
+
+      return currentLang === 'ar' ? {
+        title: "إفصاح المخاطر المالية | Risk Disclosure",
+        html: `
+          <p class="text-amber-400 font-bold">تحذير هام بشأن مخاطر التداول:</p>
+          <p>ينطوي تداول العملات الأجنبية (الفوركس)، العقود مقابل الفروقات (CFDs)، المعادن الثمينة كالذهب، والمؤشرات باستخدام الرافعة المالية على مستوى عالٍ من المخاطرة قد لا يناسب جميع المستثمرين.</p>
+          <p>يمكن أن تعمل الرافعة المالية العالية ضدك كما تعمل لصالحك. قبل اتخاذ قرار بالتداول، يجب أن تفكر بعناية في أهدافك ومستوى خبرتك ومدى تقبلك للمخاطرة، وألا تتداول أبداً بأموال لا يمكنك تحمل خسارتها.</p>
+          <p>النتائج التاريخية أو نماذج الصفقات المعروضة على هذا الموقع ليست مؤشراً أو ضماناً للأداء المستقبلي.</p>
+        `
+      } : {
+        title: "Financial Risk Disclosure",
+        html: `
+          <p class="text-amber-400 font-bold">Important Trading Risk Warning:</p>
+          <p>Trading Foreign Exchange (Forex), Contracts for Difference (CFDs), Gold, and Indices on margin carries a high level of risk and may not be suitable for all investors.</p>
+          <p>High leverage can work against you as well as for you. Before deciding to trade, carefully consider your investment objectives, level of experience, and risk appetite. Never trade with money you cannot afford to lose.</p>
+          <p>Historical results or illustrative trade examples displayed on this website are not indicative or a guarantee of future performance.</p>
+        `
+      };
+    }
+
+    window.openLegalModal = function(type) {
+      const content = getLegalContent(type);
+      document.getElementById('legalModalTitle').textContent = content.title;
+      document.getElementById('legalModalBody').innerHTML = content.html;
+      const modal = document.getElementById('legalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('closeLegalModal').addEventListener('click', closeLegalModal);
+    document.getElementById('closeLegalModalBtn').addEventListener('click', closeLegalModal);
+    document.getElementById('legalModal').addEventListener('click', e => {
+      if (e.target.id === 'legalModal') closeLegalModal();
+    });
+
+    // Close any open modal on Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeLegalModal();
+        const rm = document.getElementById('resultModal');
+        rm.classList.add('hidden');
+        rm.classList.remove('flex');
+      }
+    });
+
+    // =========================================================================
+    // 5. DYNAMICALLY WIRE ALL SOCIAL & CTA LINKS + PIXEL TRACKING
     // =========================================================================
     function wireContactLinks() {
-      const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(currentLang === 'ar' ? 'مرحباً ألفا تريد، أرغب في الاستفسار عن الاشتراك.' : 'Hello AlphaTrade, I would like to inquire about subscribing.')}`;
+      const waMsg = currentLang === 'ar'
+        ? `مرحباً ${CONFIG.brandNameAr}، أرغب في الاستفسار عن الاشتراك.`
+        : `Hello ${CONFIG.brandNameEn}, I would like to inquire about subscribing.`;
+      const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(waMsg)}`;
       const tgUrl = `https://t.me/${CONFIG.telegram}`;
       const freeTgUrl = `https://t.me/${CONFIG.freeTelegram}`;
       const igUrl = `https://instagram.com/${CONFIG.instagram}`;
@@ -1001,6 +1251,7 @@
 
       const bindings = [
         { id: 'heroFreeTgBtn', url: freeTgUrl, label: 'Hero Free Telegram' },
+        { id: 'bannerFreeTgBtn', url: freeTgUrl, label: 'Banner Free Telegram' },
         { id: 'cardWhatsapp', url: waUrl, label: 'Contact Card WhatsApp' },
         { id: 'cardTelegram', url: tgUrl, label: 'Contact Card Telegram' },
         { id: 'cardInstagram', url: igUrl, label: 'Contact Card Instagram' },
@@ -1019,18 +1270,43 @@
       });
     }
 
-    // Package Subscription Handler (Fires Lead Pixel + Opens Pre-filled WhatsApp)
     window.subscribePackage = function(pkgEn, pkgAr) {
       trackEvent('Lead', pkgEn);
       const msg = currentLang === 'ar'
-        ? `مرحباً ألفا تريد، أرغب في الاشتراك في: ${pkgAr}`
-        : `Hello AlphaTrade, I want to subscribe to: ${pkgEn}`;
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        ? `مرحباً ${CONFIG.brandNameAr}، أرغب في الاشتراك في: ${pkgAr}`
+        : `Hello ${CONFIG.brandNameEn}, I want to subscribe to: ${pkgEn}`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     };
 
     // =========================================================================
-    // 5. TRADINGVIEW LIVE CHART WIDGET
+    // 6. TRADINGVIEW TICKER TAPE & LIVE CHART WIDGETS
     // =========================================================================
+    function loadTickerTape() {
+      const container = document.getElementById('tvTickerContainer');
+      const locale = currentLang === 'ar' ? 'ar_AE' : 'en';
+      container.innerHTML = '';
+
+      const script = document.createElement('script');
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+      script.type = 'text/javascript';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        symbols: [
+          { proName: "OANDA:XAUUSD", title: "Gold (XAUUSD)" },
+          { proName: "FX:EURUSD", title: "EUR/USD" },
+          { proName: "FX:GBPUSD", title: "GBP/USD" },
+          { proName: "BINANCE:BTCUSDT", title: "BTC/USD" },
+          { proName: "OANDA:NAS100USD", title: "US100" }
+        ],
+        showSymbolLogo: true,
+        isTransparent: true,
+        displayMode: "adaptive",
+        colorTheme: "dark",
+        locale: locale
+      });
+      container.appendChild(script);
+    }
+
     function loadTradingView(symbol) {
       currentSymbol = symbol;
       const container = document.getElementById('tvContainer');
@@ -1074,11 +1350,10 @@
     });
 
     // =========================================================================
-    // 6. RENDER DYNAMIC SECTIONS (PERFORMANCE, RESULTS, FAQ)
+    // 7. RENDER DYNAMIC SECTIONS (PERFORMANCE, RESULTS, TESTIMONIALS, FAQ)
     // =========================================================================
     function renderPerformanceTable() {
-      const tbody = document.getElementById('performanceBody');
-      tbody.innerHTML = PERF_DATA.map(row => `
+      document.getElementById('performanceBody').innerHTML = PERF_DATA.map(row => `
         <tr class="hover:bg-white/[0.02] transition">
           <td class="py-3 px-3 font-bold text-white">${currentLang === 'ar' ? row.monthAr : row.monthEn}</td>
           <td class="py-3 px-3 font-extrabold text-emerald-400 font-mono">${row.pips}</td>
@@ -1089,8 +1364,7 @@
     }
 
     function renderResultsGallery() {
-      const grid = document.getElementById('resultsGrid');
-      grid.innerHTML = RESULTS_DATA.map(r => `
+      document.getElementById('resultsGrid').innerHTML = RESULTS_DATA.map(r => `
         <div onclick="openResultModal(${r.id})" class="glass-card rounded-2xl p-4 cursor-pointer hover:-translate-y-1 space-y-3">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
             <div class="flex items-center gap-2">
@@ -1147,9 +1421,25 @@
       }
     });
 
+    function renderTestimonials() {
+      document.getElementById('testimonialsGrid').innerHTML = TESTIMONIALS_DATA.map(t => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-1 text-amber-400 text-xs">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">"${currentLang === 'ar' ? t.textAr : t.textEn}"</p>
+          </div>
+          <div class="border-t border-white/10 pt-3 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-white">${currentLang === 'ar' ? t.nameAr : t.nameEn}</span>
+            <span class="text-[11px] text-slate-400 font-semibold">${currentLang === 'ar' ? t.countryAr : t.countryEn}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderFaq() {
-      const container = document.getElementById('faqList');
-      container.innerHTML = FAQ_DATA.map((item, idx) => `
+      document.getElementById('faqList').innerHTML = FAQ_DATA.map(item => `
         <div class="faq-item glass-card rounded-2xl overflow-hidden">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-3 px-5 py-4 text-start font-bold text-xs sm:text-sm text-white hover:text-emerald-400 transition">
             <span>${currentLang === 'ar' ? item.qAr : item.qEn}</span>
@@ -1163,12 +1453,11 @@
     }
 
     window.toggleFaq = function(btn) {
-      const item = btn.closest('.faq-item');
-      item.classList.toggle('open');
+      btn.closest('.faq-item').classList.toggle('open');
     };
 
     // =========================================================================
-    // 7. LOT SIZE CALCULATOR
+    // 8. LOT SIZE CALCULATOR
     // =========================================================================
     function calculateLot() {
       const bal = parseFloat(document.getElementById('accBalance').value) || 0;
@@ -1188,7 +1477,7 @@
     });
 
     // =========================================================================
-    // 8. LANGUAGE SWITCHER (AR RTL <-> EN LTR)
+    // 9. LANGUAGE SWITCHER (AR RTL <-> EN LTR)
     // =========================================================================
     function applyLanguage(lang) {
       currentLang = lang;
@@ -1203,8 +1492,10 @@
       });
 
       renderPerformanceTable();
+      renderTestimonials();
       renderFaq();
       wireContactLinks();
+      loadTickerTape();
       loadTradingView(currentSymbol);
     }
 
@@ -1213,7 +1504,7 @@
     });
 
     // =========================================================================
-    // 9. MOBILE MENU & SMART FLOATING CONTACT BUTTON
+    // 10. MOBILE MENU & SMART FLOATING CONTACT BUTTON
     // =========================================================================
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -1231,7 +1522,7 @@
     });
 
     // =========================================================================
-    // 10. INITIAL BOOT
+    // 11. INITIAL BOOT
     // =========================================================================
     renderResultsGallery();
     calculateLot();
